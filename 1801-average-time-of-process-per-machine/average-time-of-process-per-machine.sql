@@ -1,2 +1,5 @@
-# Write your MySQL query statement below
-select a1.machine_id,round(avg(a2.timestamp-a1.timestamp),3) as processing_time from activity a1 join activity a2 on a1.machine_id=a2.machine_id and a1.process_id=a2.process_id and a1.activity_type='start' and a2.activity_type='end' group by machine_id;
+-- Write your PostgreSQL query statement below
+select s.machine_id ,round(avg(e.timestamp-s.timestamp)::numeric,3) as processing_time 
+from Activity s join Activity e on s.machine_id=  e.machine_id 
+where s.activity_type='start' and e.activity_type='end' 
+group by s.machine_id;
