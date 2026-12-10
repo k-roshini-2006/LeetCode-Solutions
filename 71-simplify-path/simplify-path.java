@@ -2,17 +2,15 @@ class Solution {
     public String simplifyPath(String path) {
         String[] str=path.split("/");
         Stack<String> st=new Stack<>();
-        for(String s:str){
-            if(s.equals("")||s.equals(".")){
+        for(int i=0;i<str.length;i++){
+            if(str[i].equals(".")||str[i].equals("")){
                 continue;
             }
-            else if(s.equals("..")){
-                if(!st.isEmpty()){
-                    st.pop();
-                }
+            else if(str[i].equals("..")){
+                if(!st.isEmpty()) st.pop();
             }
             else{
-                st.push(s);
+                st.push(str[i]);
             }
         }
         StringBuilder sb=new StringBuilder();
