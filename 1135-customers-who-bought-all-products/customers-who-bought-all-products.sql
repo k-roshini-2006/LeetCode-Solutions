@@ -1,3 +1,3 @@
-# Write your MySQL query statement below
+-- Write your PostgreSQL query statement below
 select customer_id from Customer group by customer_id
-having count(distinct product_key)=(select count(*) from product) order by customer_id;
+having count(distinct product_key)=(select count(*) from Product);
