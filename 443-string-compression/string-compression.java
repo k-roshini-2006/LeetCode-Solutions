@@ -3,7 +3,7 @@ class Solution {
         int read=0;
         int write=0;
         int n=chars.length;
-        StringBuilder ans=new StringBuilder();//it returns the actual string
+        StringBuilder sb=new StringBuilder();
         while(read<n){
             int count=0;
             char curr=chars[read];
@@ -13,16 +13,16 @@ class Solution {
             }
             chars[write]=curr;
             write++;
-            ans.append(curr);
+            sb.append(curr);
             if(count>1){
-                String s=String.valueOf(count);
-                ans.append(s);
-                for(char ch:s.toCharArray()){
+                String c=String.valueOf(count);
+                sb.append(c);
+                for(char ch:c.toCharArray()){
                     chars[write]=ch;
                     write++;
                 }
             }
         }
-        return write;
+        return sb.length();
     }
 }
