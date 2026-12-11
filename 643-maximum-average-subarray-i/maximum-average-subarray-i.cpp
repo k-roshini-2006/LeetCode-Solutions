@@ -1,15 +1,17 @@
 class Solution {
 public:
     double findMaxAverage(vector<int>& nums, int k) {
+        int left=0;
         int sum=0;
-        for(int i=0;i<k;i++){
-            sum+=nums[i];
+        int maxi=INT_MIN;
+        for(int right=0;right<nums.size();right++){
+            sum+=nums[right];
+            if(right-left+1==k){
+                maxi=max(maxi,sum);
+                sum-=nums[left];
+                left++;
+            }
         }
-        int maxSum=sum;
-        for(int i=k;i<nums.size();i++){
-            sum=sum-nums[i-k]+nums[i];
-            maxSum=max(maxSum,sum);
-        }
-        return (double)maxSum/k;
+        return (double)maxi/k;
     }
 };
