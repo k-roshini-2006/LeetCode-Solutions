@@ -1,22 +1,21 @@
 class Solution {
     public int maxVowels(String s, int k) {
+        int left=0;
+        int max=Integer.MIN_VALUE;
         int count=0;
-        for(int i=0;i<k;i++){
-            if(isVowel(s.charAt(i))){
-                count++;
-            }
-        }
-        int maxCount=count;
-        for(int right=k;right<s.length();right++){
-            if(isVowel(s.charAt(right-k))){
-                count--;
-            }
+        for(int right=0;right<s.length();right++){
             if(isVowel(s.charAt(right))){
                 count++;
             }
-            maxCount=Math.max(maxCount,count);
+            if(right-left+1==k){
+                max=Math.max(max,count);
+                if(isVowel(s.charAt(left))){
+                    count--;
+                }
+                left++;
+            }
         }
-        return maxCount;
+        return max;
     }
     public boolean isVowel(char ch){
         return "AEIOUaeiou".indexOf(ch)!=-1;
