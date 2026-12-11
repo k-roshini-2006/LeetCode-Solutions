@@ -4,7 +4,7 @@ class Solution {
         String[] str=s.split("\\s+");
         List<String> list=new ArrayList<>(Arrays.asList(str));
         Collections.reverse(list);
-        String ans=String.join(" ",list);
-        return ans;
+        String sb=String.join(" ",list);
+        return sb;
     }
 }
