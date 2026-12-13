@@ -9,10 +9,10 @@ class Solution {
             }
             nums[minIndex]=-nums[minIndex];
             k--;
-        }
+        }   
         int sum=0;
-        for(int i:nums){
-            sum+=i;
+        for(int x:nums){
+            sum+=x;
         }
         return sum;
     }
