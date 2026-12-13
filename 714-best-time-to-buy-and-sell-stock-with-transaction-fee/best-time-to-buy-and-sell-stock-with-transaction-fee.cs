@@ -1,0 +1,16 @@
+public class Solution {
+    public int MaxProfit(int[] prices, int fee) {
+        int n=prices.Length;
+        if(n<=1){
+            return 0;
+        }
+        int[] buy=new int[n];
+        int[] sell=new int[n];
+        buy[0]=-prices[0];
+        for(int i=1;i<n;i++){
+            buy[i]=Math.Max(buy[i-1],sell[i-1]-prices[i]);
+            sell[i]=Math.Max(sell[i-1],buy[i-1]+prices[i]-fee);
+        }
+        return sell[n-1];
+    }
+}
