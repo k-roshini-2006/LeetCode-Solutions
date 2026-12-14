@@ -1,14 +1,14 @@
 class Solution {
     public String convert(String s, int numRows) {
-        if(numRows==1 || s.length()<=numRows){
+        if(numRows==1 ||s.length()<=numRows){
             return s;
         }
         List<String> list=new ArrayList<>();
         for(int i=0;i<numRows;i++){
             list.add("");
         }
-        int row=0;
         boolean down=true;
+        int row=0;
         for(int i=0;i<s.length();i++){
             list.set(row,list.get(row)+s.charAt(i));
             if(row==numRows-1){
@@ -25,8 +25,8 @@ class Solution {
             }
         }
         StringBuilder sb=new StringBuilder();
-        for(String i:list){
-            sb.append(i);
+        for(String x:list){
+            sb.append(x);
         }
         return sb.toString();
     }
