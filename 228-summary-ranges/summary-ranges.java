@@ -7,12 +7,7 @@ class Solution {
                 i++;
             }
             int end=nums[i];
-            if(start==end){
-                list.add(String.valueOf(nums[i]));
-            }
-            else{
-                list.add(start+ "->" +end);
-            }
+            list.add(start==end ? String.valueOf(start) : start+"->"+end);
         }
         return list;
     }
