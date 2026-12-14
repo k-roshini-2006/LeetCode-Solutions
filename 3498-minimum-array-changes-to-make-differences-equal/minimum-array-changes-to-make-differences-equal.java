@@ -3,27 +3,24 @@ class Solution {
         int n=nums.length;
         int[] diff=new int[k+2];
         for(int i=0;i<n/2;i++){
-            int a=Math.min(nums[i],nums[n-1-i]);
-            int b=Math.max(nums[i],nums[n-1-i]);
+            int a=nums[i];
+            int b=nums[n-1-i];
+            int d=Math.abs(a-b);
 
-            int currDiff=b-a;
-            int maxReach=Math.max(b,k-a);
+           int max=Math.max(Math.max(a,b),k-Math.min(a,b));
 
-            diff[0]+=2;
-            diff[k+1]-=2;
+            diff[0]++;
+            diff[max+1]++;
 
-            diff[0]-=1;
-            diff[maxReach+1]+=1;
-
-            diff[currDiff]-=1;
-            diff[currDiff+1]+=1;
+            diff[d]--;
+            diff[d+1]++;
         }
-        int changes=Integer.MAX_VALUE;
         int prefix=0;
-        for(int target=0;target<=k;target++){
-            prefix+=diff[target];
-            changes=Math.min(changes,prefix);
+        int min=n;
+        for(int i=0;i<=k;i++){
+            prefix+=diff[i];
+            min=Math.min(min,prefix);
         }
-        return changes;
+        return min;
     }
 }
