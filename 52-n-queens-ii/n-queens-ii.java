@@ -1,12 +1,14 @@
 class Solution {
     public int totalNQueens(int n) {
         char[][] board=new char[n][n];
+        List<List<String>> list=new ArrayList<>();
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
                 board[i][j]='.';
             }
         }
-        return backtrack(board,0);
+        backtrack(board,0,list);
+        return list.size();
     }
     public boolean isSafe(char[][] board,int row,int col){
         for(int i=0;i<row;i++){
@@ -34,18 +36,21 @@ class Solution {
         }
         return true;
     }
-    public int backtrack(char[][] board,int row){
+    public void backtrack(char[][] board,int row,List<List<String>> list){
         int count=0;
         if(row==board.length){
-            return 1;
+            List<String> curr=new ArrayList<>();
+            for(int i=0;i<row;i++){
+                curr.add(new String(board[i]));
+            }
+            list.add(new ArrayList<>(curr));
         }
         for(int col=0;col<board.length;col++){
             if(isSafe(board,row,col)){
                 board[row][col]='Q';
-                count+=backtrack(board,row+1);
+                backtrack(board,row+1,list);
                 board[row][col]='.';
             }
         }
-        return count;
     }
 }
