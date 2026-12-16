@@ -1,13 +1,13 @@
 class Solution {
     public int[] sortArray(int[] nums) {
         int n=nums.length;
-        heap(nums,n);
+        heapSort(nums,n);
         return nums;
     }
     public void heapify(int[] nums,int n,int i){
-        int largest=i;
         int left=2*i+1;
         int right=2*i+2;
+        int largest=i;
         if(left<n && nums[left]>nums[largest]){
             largest=left;
         }
@@ -21,7 +21,7 @@ class Solution {
             heapify(nums,n,largest);
         }
     }
-    public void heap(int[] nums,int n){
+    public void heapSort(int[] nums,int n){
         for(int i=n/2-1;i>=0;i--){
             heapify(nums,n,i);
         }
