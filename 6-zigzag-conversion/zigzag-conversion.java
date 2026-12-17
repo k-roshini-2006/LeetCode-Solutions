@@ -1,9 +1,9 @@
 class Solution {
     public String convert(String s, int numRows) {
-        if(numRows==1 ||s.length()<=numRows){
+        List<String> list=new ArrayList<>();
+        if(numRows>=s.length() || numRows==1){
             return s;
         }
-        List<String> list=new ArrayList<>();
         for(int i=0;i<numRows;i++){
             list.add("");
         }
@@ -25,8 +25,8 @@ class Solution {
             }
         }
         StringBuilder sb=new StringBuilder();
-        for(String x:list){
-            sb.append(x);
+        for(String a:list){
+            sb.append(a);
         }
         return sb.toString();
     }
