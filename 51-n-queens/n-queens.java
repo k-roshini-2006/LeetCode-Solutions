@@ -1,12 +1,12 @@
 class Solution {
     public List<List<String>> solveNQueens(int n) {
-        List<List<String>> list=new ArrayList<>();
         char[][] board=new char[n][n];
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
                 board[i][j]='.';
             }
         }
+        List<List<String>> list=new ArrayList<>();
         backtrack(board,0,list);
         return list;
     }
@@ -27,7 +27,7 @@ class Solution {
         }
         i=row-1;
         j=col+1;
-        while(j<board.length && i>=0){
+        while(i>=0 && j<board.length){
             if(board[i][j]=='Q'){
                 return false;
             }
@@ -42,7 +42,7 @@ class Solution {
             for(int i=0;i<row;i++){
                 curr.add(new String(board[i]));
             }
-            list.add(new ArrayList(curr));
+            list.add(new ArrayList<>(curr));
         }
         for(int col=0;col<board.length;col++){
             if(isSafe(board,row,col)){
