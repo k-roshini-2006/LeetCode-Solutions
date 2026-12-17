@@ -8,7 +8,7 @@ class Solution {
     public void backtrack(int[] nums,int index,List<Integer> curr,List<List<Integer>> list){
         list.add(new ArrayList<>(curr));
         for(int i=index;i<nums.length;i++){
-            if(i>index && nums[i]==nums[i-1]){
+            if(i>index && nums[i-1]==nums[i]){
                 continue;
             }
             curr.add(nums[i]);
