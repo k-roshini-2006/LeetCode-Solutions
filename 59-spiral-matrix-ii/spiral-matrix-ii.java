@@ -1,10 +1,8 @@
 class Solution {
     public int[][] generateMatrix(int n) {
         int[][] matrix=new int[n][n];
-        int top=0;
-        int bottom=n-1;
-        int left=0;
-        int right=n-1;
+        int top=0,bottom=n-1;
+        int left=0,right=n-1;
         int nums=1;
         while(top<=bottom && left<=right){
             for(int i=left;i<=right;i++){
@@ -29,6 +27,5 @@ class Solution {
             }
         }
         return matrix;
-
     }
 }
