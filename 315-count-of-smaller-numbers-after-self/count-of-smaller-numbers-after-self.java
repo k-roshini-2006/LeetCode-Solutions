@@ -15,13 +15,12 @@ class Solution {
         return list;
     }
     public void mergeSort(int[][] arr,int left,int right,int[] nums){
-        if(left>=right){
-            return;
-        }
+        if(left<right){
         int mid=left+(right-left)/2;
         mergeSort(arr,left,mid,nums);
         mergeSort(arr,mid+1,right,nums);
         merge(arr,left,mid,right,nums);
+        }
     }
     public void merge(int[][] arr,int left,int mid,int right,int[] nums){
         int[][] temp=new int[right-left+1][2];
