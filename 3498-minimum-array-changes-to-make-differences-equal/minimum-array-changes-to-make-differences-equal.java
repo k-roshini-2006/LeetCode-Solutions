@@ -6,17 +6,14 @@ class Solution {
             int a=nums[i];
             int b=nums[n-1-i];
             int d=Math.abs(a-b);
-
-           int max=Math.max(Math.max(a,b),k-Math.min(a,b));
-
+            int max=Math.max(Math.max(a,b),k-Math.min(a,b));
             diff[0]++;
             diff[max+1]++;
-
             diff[d]--;
             diff[d+1]++;
         }
         int prefix=0;
-        int min=n;
+        int min=Integer.MAX_VALUE;
         for(int i=0;i<=k;i++){
             prefix+=diff[i];
             min=Math.min(min,prefix);
