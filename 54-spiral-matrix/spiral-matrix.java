@@ -1,16 +1,16 @@
 class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
+        int m=matrix.length;
+        int n=matrix[0].length;
+        int top=0,bottom=m-1;
+        int left=0,right=n-1;
         List<Integer> list=new ArrayList<>();
-        int top=0;
-        int bottom=matrix.length-1;
-        int left=0;
-        int right=matrix[0].length-1;
         while(top<=bottom && left<=right){
             for(int i=left;i<=right;i++){
                 list.add(matrix[top][i]);
             }
             top++;
-            for(int i=top;i<=bottom;i++){
+            for(int i=top;i<=bottom ;i++){
                 list.add(matrix[i][right]);
             }
             right--;
