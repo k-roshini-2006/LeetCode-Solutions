@@ -1,12 +1,12 @@
 class Solution {
     public int totalNQueens(int n) {
         char[][] board=new char[n][n];
-        List<List<String>> list=new ArrayList<>();
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
                 board[i][j]='.';
             }
         }
+        List<List<String>> list=new ArrayList<>();
         backtrack(board,0,list);
         return list.size();
     }
@@ -37,7 +37,6 @@ class Solution {
         return true;
     }
     public void backtrack(char[][] board,int row,List<List<String>> list){
-        int count=0;
         if(row==board.length){
             List<String> curr=new ArrayList<>();
             for(int i=0;i<row;i++){
