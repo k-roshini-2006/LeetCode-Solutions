@@ -1,49 +1,35 @@
 class Solution {
     public int[] sortArray(int[] nums) {
         int n=nums.length;
-        merge(nums,0,n-1);
+        heap(nums,n);
         return nums;
     }
-    public void merge(int[] nums,int left,int right){
-        if(left<right){
-            int mid=left+(right-left)/2;
-            merge(nums,left,mid);
-            merge(nums,mid+1,right);
-            mergeSort(nums,left,mid,right);
+    public void heapify(int[] nums,int i,int n){
+        int left=2*i+1;
+        int right=2*i+2;
+        int largest=i;
+            if(left<n && nums[left]>=nums[largest]){
+                largest=left;
+            }
+            if(right<n && nums[right]>=nums[largest]){
+                largest=right;
+            }
+        if(largest!=i){
+            int temp=nums[i];
+            nums[i]=nums[largest];
+            nums[largest]=temp;
+            heapify(nums,largest,n);
         }
     }
-    public void mergeSort(int[] nums,int left,int mid,int right){
-        int n1=mid-left+1;
-        int n2=right-mid;
-        int[] leftArr=new int[n1];
-        int[] rightArr=new int[n2];
-        for(int i=0;i<n1;i++){
-            leftArr[i]=nums[left+i];
+    public void heap(int[] nums,int n){
+        for(int i=n/2-1;i>=0;i--){
+            heapify(nums,i,n);
         }
-        for(int j=0;j<n2;j++){
-            rightArr[j]=nums[mid+1+j];
-        }
-        int i=0,j=0,k=left;
-        while(i<n1 && j<n2){
-            if(i<n1 && leftArr[i]<=rightArr[j]){
-                nums[k]=leftArr[i];
-                i++;
-            }
-            else{
-                nums[k]=rightArr[j];
-                j++;
-            }
-            k++;
-        }
-        while(i<n1){
-            nums[k]=leftArr[i];
-            i++;
-            k++;
-        }
-        while(j<n2){
-            nums[k]=rightArr[j];
-            j++;
-            k++;
+        for(int i=n-1;i>=0;i--){
+            int temp=nums[0];
+            nums[0]=nums[i];
+            nums[i]=temp;
+            heapify(nums,0,i);
         }
     }
 }
