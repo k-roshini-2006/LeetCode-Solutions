@@ -1,13 +1,13 @@
 public class Solution {
     public int RemoveDuplicates(int[] nums) {
-        int i=0,j=1;
-        while(j<nums.Length){
+        int i=1,j=0;
+        while(i<nums.Length){
             if(nums[i]!=nums[j]){
-                i++;
-                nums[i]=nums[j];
+                j++;
+                nums[j]=nums[i];
             }
-            j++;
+            i++;
         }
-        return i+1;
+        return j+1;
     }
 }
