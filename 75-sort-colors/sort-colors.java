@@ -1,15 +1,33 @@
 class Solution {
     public void sortColors(int[] nums) {
-        for(int i=0;i<nums.length;i++){
-            int minIndex=i;
-            for(int j=i+1;j<nums.length;j++){
-                if(nums[minIndex]>nums[j]){
-                    minIndex=j;
-                }
+        int n=nums.length;
+        quick(nums,0,n-1);
+    }
+    public int partition(int[] nums,int low,int high){
+        int i=low,j=high,pivot=nums[low];
+        while(i<j){
+            if(i<high && nums[i]<=pivot){
+                i++;
             }
-            int temp=nums[i];
-            nums[i]=nums[minIndex];
-            nums[minIndex]=temp;
+            while(nums[j]>pivot){
+                j--;
+            }
+            if(i<j){
+                int temp=nums[i];
+                nums[i]=nums[j];
+                nums[j]=temp;
+            }
+        }
+        int temp=nums[low];
+        nums[low]=nums[j];
+        nums[j]=temp;
+        return j;
+    }
+    public void quick(int[] nums,int left,int right){
+        if(left<right){
+            int pivot=partition(nums,left,right);
+            quick(nums,left,pivot-1);
+            quick(nums,pivot+1,right);
         }
     }
 }
