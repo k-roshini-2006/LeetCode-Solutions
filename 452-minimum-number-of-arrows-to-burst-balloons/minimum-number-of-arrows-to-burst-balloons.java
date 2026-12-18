@@ -8,7 +8,7 @@ class Solution {
             int currStart=points[i][0];
             int currEnd=points[i][1];
             if(currStart<=end){
-                end=Math.min(currEnd,end);
+                end=Math.min(end,currEnd);
             }
             else{
                 arrow++;
