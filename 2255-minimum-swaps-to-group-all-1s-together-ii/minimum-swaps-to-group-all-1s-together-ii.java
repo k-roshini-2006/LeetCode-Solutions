@@ -7,26 +7,26 @@ class Solution {
                 one++;
             }
         }
-        if(one==0 ||one ==n){
+        if(one==0 || one==n){
             return 0;
         }
-        int zero=0;
+        int zeroCount=0;
         int left=0;
-        int minSwap=Integer.MAX_VALUE;
+        int min=Integer.MAX_VALUE;
         for(int right=0;right<one+n-1;right++){
-            if(nums[right%n]==0){
-                zero++;
+            if(nums[right % n]==0){
+                zeroCount++;
             }
             if(right-left+1>one){
-                if(nums[left%n]==0){
-                    zero--;
+                if(nums[left % n]==0){
+                    zeroCount--;
                 }
                 left++;
             }
             if(right-left+1==one){
-                minSwap=Math.min(minSwap,zero);
+                min=Math.min(min,zeroCount);
             }
         }
-        return minSwap;
+        return min;
     }
 }
