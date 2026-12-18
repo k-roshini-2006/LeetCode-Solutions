@@ -5,6 +5,7 @@ class Solution {
             if(nums[i]!=nums[j]){
                 j++;
                 nums[j]=nums[i];
+                // j++;
             }
         }
         return j+1;
