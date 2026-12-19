@@ -1,8 +1,9 @@
 class Solution {
     public int maxVowels(String s, int k) {
+        int n=s.length();
         int left=0;
-        int max=Integer.MIN_VALUE;
         int count=0;
+        int max=Integer.MIN_VALUE;
         for(int right=0;right<s.length();right++){
             if(isVowel(s.charAt(right))){
                 count++;
