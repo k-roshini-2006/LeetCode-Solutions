@@ -1,7 +1,8 @@
 class Solution {
     public int maxOperations(int[] nums, int k) {
+        int n=nums.length;
         int left=0;
-        int right=nums.length-1;
+        int right=n-1;
         Arrays.sort(nums);
         int count=0;
         while(left<right){
