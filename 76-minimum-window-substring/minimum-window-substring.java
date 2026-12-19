@@ -1,41 +1,53 @@
-class Solution
-{
-    static String minWindow(String s,String t)
-    {
-        int a[]=new int[256];
-        int i;
-        for(i=0;i<t.length();i++)
-        a[t.charAt(i)]++;
-        int left=0;
-        int right=0;
-        int si=-1;
-        int cu=0;
-        int n=t.length();
-        int length=Integer.MAX_VALUE;
-        while(right<s.length())
-        {
-          if(a[s.charAt(right)]>0)
-          {
-            cu++;
-          }
-            a[s.charAt(right)]--;
+class Solution {
+    public String minWindow(String s, String t) {
+        HashMap<Character, Integer> map = new HashMap<>();
 
-          while(cu==n)
-          {
-              a[s.charAt(left)]++;
-
-              if(a[s.charAt(left)]>0)
-              cu-=1;
-            if(right-left+1<length)
-            {
-                length=right-left+1;
-                si=left;
-            }
-              left++;
-
-          }
-          right+=1;
+        for (char ch : t.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
         }
-        return si==-1?"":s.substring(si,si+length);
+
+        int left = 0;
+        int count = t.length();
+        int min = Integer.MAX_VALUE;
+        int start = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+
+            char ch = s.charAt(right);
+
+            if (map.containsKey(ch)) {
+                if (map.get(ch) > 0) {
+                    count--;
+                }
+
+                map.put(ch, map.get(ch) - 1);
+            }
+
+            while (count == 0) {
+
+                if (right - left + 1 < min) {
+                    min = right - left + 1;
+                    start = left;
+                }
+
+                char remove = s.charAt(left);
+
+                if (map.containsKey(remove)) {
+                    map.put(remove, map.get(remove) + 1);
+
+                    if (map.get(remove) > 0) {
+                        count++;
+                    }
+                }
+
+                left++;
+            }
+        }
+
+        if (min == Integer.MAX_VALUE) {
+            return "";
+        }
+
+        return s.substring(start, start + min);
     }
 }
