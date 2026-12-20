@@ -1,8 +1,8 @@
 class Solution {
     public int maxSubarraySumCircular(int[] nums) {
-        int maxSum=Integer.MIN_VALUE,currMax=0;
-        int minSum=Integer.MAX_VALUE,currMin=0;
+        int maxSum=Integer.MIN_VALUE,minSum=Integer.MAX_VALUE;
         int total=0;
+        int currMax=0,currMin=0;
         for(int i=0;i<nums.length;i++){
             currMax+=nums[i];
             maxSum=Math.max(maxSum,currMax);
@@ -19,7 +19,7 @@ class Solution {
         if(maxSum<0){
             return maxSum;
         }
-        int circularSum=total-minSum;
-        return Math.max(maxSum,circularSum);
+        int cir=total-minSum;
+        return Math.max(maxSum,cir);
     }
 }
