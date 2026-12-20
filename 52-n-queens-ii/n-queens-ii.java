@@ -36,11 +36,11 @@ class Solution {
         }
         return true;
     }
-    public void backtrack(char[][] board,int row,List<List<String>> list){
+        public void backtrack(char[][] board,int row,List<List<String>> list){
         if(row==board.length){
             List<String> curr=new ArrayList<>();
             for(int i=0;i<row;i++){
-                curr.add(new String(board[i]));
+                curr.add(String.valueOf(board[i]));
             }
             list.add(new ArrayList<>(curr));
         }
