@@ -2,11 +2,9 @@ class Solution {
     public int[] successfulPairs(int[] spells, int[] potions, long success) {
         Arrays.sort(potions);
         int n=potions.length;
-        int[] result=new int[spells.length];
+        int[] count=new int[spells.length];
         for(int i=0;i<spells.length;i++){
-            int left=0;
-            int right=n-1;
-            int index=n;
+            int left=0,right=n-1,index=n;
             while(left<=right){
                 int mid=left+(right-left)/2;
                 if((long)spells[i]*potions[mid]>=success){
@@ -17,8 +15,8 @@ class Solution {
                     left=mid+1;
                 }
             }
-            result[i]=n-index;
+            count[i]=n-index;
         }
-        return result;
+        return count;
     }
 }
