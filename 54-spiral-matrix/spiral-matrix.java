@@ -10,7 +10,7 @@ class Solution {
                 list.add(matrix[top][i]);
             }
             top++;
-            for(int i=top;i<=bottom ;i++){
+            for(int i=top;i<=bottom;i++){
                 list.add(matrix[i][right]);
             }
             right--;
