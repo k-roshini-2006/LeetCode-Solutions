@@ -5,16 +5,12 @@ class Solution {
         int total=0;
         for(int i=0;i<nums.length;i++){
             currMax+=nums[i];
-            if(currMax>maxSum){
-                maxSum=currMax;
-            }
+            maxSum=Math.max(maxSum,currMax);
             if(currMax<0){
                 currMax=0;
             }
             currMin+=nums[i];
-            if(currMin<minSum){
-                minSum=currMin;
-            }
+            minSum=Math.min(minSum,currMin);
             if(currMin>0){
                 currMin=0;
             }
