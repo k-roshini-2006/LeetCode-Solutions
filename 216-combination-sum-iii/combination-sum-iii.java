@@ -9,9 +9,6 @@ class Solution {
             list.add(new ArrayList<>(curr));
             return;
         }
-        if(n<0 ||curr.size()>=k){
-            return;
-        }
         for(int i=index;i<=9;i++){
             curr.add(i);
             backtrack(n-i,k,i+1,curr,list);
