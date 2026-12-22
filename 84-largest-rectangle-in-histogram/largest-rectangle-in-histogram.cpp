@@ -12,10 +12,8 @@ public:
                 int h=heights[st.top()];
                 st.pop();
                 if(st.empty()) width=i;
-                else{
-                    width=i-st.top()-1;
+                else width=i-st.top()-1;
                     // st.pop();
-                }
                 area=h*width;
                 maxi=max(maxi,area);
             }
