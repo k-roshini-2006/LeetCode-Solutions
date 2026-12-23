@@ -3,7 +3,7 @@ class Solution {
         Deque<Integer> max=new ArrayDeque<>();
         Deque<Integer> min=new ArrayDeque<>();
         int left=0;
-        int maxLength=0;
+        int mx=0;
         for(int right=0;right<nums.length;right++){
             while(!max.isEmpty() && nums[max.peekLast()]<nums[right]){
                 max.pollLast();
@@ -22,8 +22,8 @@ class Solution {
                 }
                 left++;
             }
-            maxLength=Math.max(maxLength,right-left+1);
+            mx=Math.max(mx,right-left+1);
         }
-        return maxLength;
+        return mx;
     }
 }
