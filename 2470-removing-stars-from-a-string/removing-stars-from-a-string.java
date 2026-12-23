@@ -7,7 +7,6 @@ class Solution {
         }
         StringBuilder sb=new StringBuilder();
         for(char ch:st) sb.append(ch);
-        
         return sb.toString();
     }
 }
