@@ -7,7 +7,9 @@ class Solution {
                 continue;
             }
             else if(str[i].equals("..")){
-                if(!st.isEmpty()) st.pop();
+                if(!st.isEmpty()){
+                    st.pop();
+                }
             }
             else{
                 st.push(str[i]);
@@ -18,6 +20,6 @@ class Solution {
             sb.append("/");
             sb.append(s);
         }
-        return sb.length()==0 ? "/" : sb.toString();
+        return sb.length()==0 ? "/" :sb.toString();
     }
 }
