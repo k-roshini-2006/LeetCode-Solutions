@@ -2,8 +2,7 @@ class Solution {
     public int longestSubarray(int[] nums, int limit) {
         Deque<Integer> max=new ArrayDeque<>();
         Deque<Integer> min=new ArrayDeque<>();
-        int left=0;
-        int mx=0;
+        int mx=0,left=0;
         for(int right=0;right<nums.length;right++){
             while(!max.isEmpty() && nums[max.peekLast()]<nums[right]){
                 max.pollLast();
