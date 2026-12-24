@@ -1,7 +1,7 @@
 class Solution {
     public String decodeString(String s) {
         Stack<Integer> count=new Stack<>();
-        Stack<StringBuilder> str=new Stack<>();
+        Stack<StringBuilder> st=new Stack<>();
         StringBuilder curr=new StringBuilder();
         int num=0;
         for(char ch:s.toCharArray()){
@@ -10,13 +10,13 @@ class Solution {
             }
             else if(ch=='['){
                 count.push(num);
-                str.push(curr);
-                curr=new StringBuilder();
+                st.push(curr);
                 num=0;
+                curr=new StringBuilder();
             }
             else if(ch==']'){
                 int c=count.pop();
-                StringBuilder prev=str.pop();
+                StringBuilder prev=st.pop();
                 for(int i=0;i<c;i++){
                     prev.append(curr);
                 }
@@ -27,6 +27,5 @@ class Solution {
             }
         }
         return curr.toString();
-        
     }
 }
