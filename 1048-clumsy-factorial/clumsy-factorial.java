@@ -17,15 +17,15 @@ class Solution {
             else if(op==2){
                 st.push(n);
             }
-            else{
+            else if(op==3){
                 st.push(-n);
             }
             op=(op+1)%4;
             n--;
         }
         int ans=0;
-        while(!st.isEmpty()){
-            ans+=st.pop();
+        for(int x:st){
+            ans+=x;
         }
         return ans;
     }
