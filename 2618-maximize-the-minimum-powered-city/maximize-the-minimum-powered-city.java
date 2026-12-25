@@ -1,22 +1,22 @@
 class Solution {
-    public long maxPower(int[] station, int r, int k) {
-        int n=station.length;
-        long[] power=calculatePower(station,r);
-        long low=0;
-        long high=0;
+    public long maxPower(int[] stations, int r, int k) {
+        int n=stations.length;
+        long[] power=calculatePower(stations,r);
+        long left=0;
+        long right=0;
         for(int i=0;i<n;i++){
-            high+=power[i];
+            right+=power[i];
         }
-        high+=k;
+        right+=k;
         long ans=0;
-        while(low<=high){
-            long mid=low+(high-low)/2;
-            if(canbuild(power,r,k,mid)){
+        while(left<=right){
+            long mid=left+(right-left)/2;
+            if(canBuild(power,r,k,mid)){
                 ans=mid;
-                low=mid+1;
+                left=mid+1;
             }
             else{
-                high=mid-1;
+                right=mid-1;
             }
         }
         return ans;
@@ -35,11 +35,11 @@ class Solution {
         }
         return power;
     }
-    public boolean canbuild(long[] power,int r,int k,long target){
+    public boolean canBuild(long[] power,int r,int k,long target){
         int n=power.length;
         long[] diff=new long[n+1];
-        long extra=0;
         long used=0;
+        long extra=0;
         for(int i=0;i<n;i++){
             extra+=diff[i];
             long curr=power[i]+extra;
