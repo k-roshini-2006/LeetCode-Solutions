@@ -6,7 +6,7 @@ class Solution {
             while(!st.isEmpty() && st.peek()<=nums2[i]){
                 st.pop();
             }
-            mp.put(nums2[i], st.isEmpty() ? -1 : st.peek());
+            mp.put(nums2[i],st.isEmpty() ? -1 : st.peek());
             st.push(nums2[i]);
         }
         int[] ans=new int[nums1.length];
