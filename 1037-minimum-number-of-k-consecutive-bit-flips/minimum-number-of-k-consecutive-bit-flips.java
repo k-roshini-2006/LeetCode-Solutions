@@ -3,8 +3,8 @@ class Solution {
         int count=0;
         int left=0;
         int n=nums.length;
-        int[] flip=new int[n];
         int ans=0;
+        int[] flip=new int[n];
         for(int right=0;right<n;right++){
             if(right-left==k){
                 count^=flip[left];
