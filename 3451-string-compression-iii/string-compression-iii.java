@@ -1,16 +1,17 @@
 class Solution {
     public String compressedString(String word) {
-        StringBuilder sb=new StringBuilder();
-        int i=0,j=0;
         int n=word.length();
-        while(j<n){
+        StringBuilder sb=new StringBuilder();
+        int i=0;
+        int j=0;
+        while(i<n){
             int count=0;
-            while(j<n && word.charAt(i)==word.charAt(j) && count<9){
+            while(i<n && word.charAt(i)==word.charAt(j) && count<9){
                 count++;
-                j++;
+                i++;
             }
-            sb.append(count).append(word.charAt(i));
-            i=j;
+            sb.append(count).append(word.charAt(j));
+            j=i;
         }
         return sb.toString();
     }
