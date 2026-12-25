@@ -9,8 +9,8 @@ class Solution {
             }
             if(!dq.isEmpty()){
                 int i=dq.peekFirst();
-                int val=points[i][1]-points[i][0]+
-                        points[j][1]+points[j][0];
+                int xi=points[j][0],xj=points[i][0],yi=points[j][1],yj=points[i][1];
+                int val=yi+yj+Math.abs(xi-xj);
                 max=Math.max(max,val);
             }
             while(!dq.isEmpty() && points[dq.peekLast()][1]-points[dq.peekLast()][0]<=points[j][1]-points[j][0]){
