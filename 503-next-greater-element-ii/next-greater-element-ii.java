@@ -9,7 +9,7 @@ class Solution {
             while(!st.isEmpty() && st.peek()<=curr){
                 st.pop();
             }
-            if(i<=n-1){
+            if(i<n){
                 if(!st.isEmpty()){
                     ans[i]=st.peek();
                 }
