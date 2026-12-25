@@ -1,28 +1,28 @@
 class Solution {
-    public int longestSubarray(int[] nums, int limit) {
+    public int longestSubarray(int[] nums, int limit){
         Deque<Integer> max=new ArrayDeque<>();
         Deque<Integer> min=new ArrayDeque<>();
-        int mx=0,left=0;
+        int left=0,maxLen=0;
         for(int right=0;right<nums.length;right++){
             while(!max.isEmpty() && nums[max.peekLast()]<nums[right]){
                 max.pollLast();
             }
-            max.addLast(right);
+            max.add(right);
             while(!min.isEmpty() && nums[min.peekLast()]>nums[right]){
                 min.pollLast();
             }
-            min.addLast(right);
+            min.add(right);
             while(nums[max.peekFirst()]-nums[min.peekFirst()]>limit){
-                if(max.peekFirst()==left){
-                    max.pollFirst();
-                }
                 if(min.peekFirst()==left){
                     min.pollFirst();
                 }
+                if(max.peekFirst()==left){
+                    max.pollFirst();
+                }
                 left++;
             }
-            mx=Math.max(mx,right-left+1);
+            maxLen=Math.max(maxLen,right-left+1);
         }
-        return mx;
+        return maxLen;
     }
 }
