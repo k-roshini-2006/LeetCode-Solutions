@@ -9,7 +9,7 @@ class Solution {
             }
             if(!dq.isEmpty()){
                 int i=dq.peekFirst();
-                int xi=points[j][0],xj=points[i][0],yi=points[j][1],yj=points[i][1];
+                int xi=points[i][0],xj=points[j][0],yi=points[i][1],yj=points[j][1];
                 int val=yi+yj+Math.abs(xi-xj);
                 max=Math.max(max,val);
             }
