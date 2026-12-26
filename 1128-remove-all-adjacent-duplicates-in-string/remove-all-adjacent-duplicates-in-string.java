@@ -5,7 +5,9 @@ class Solution {
             if(!st.isEmpty() && st.peek()==ch){
                 st.pop();
             }
-            else st.push(ch);
+            else{
+                st.push(ch);
+            }
         }
         StringBuilder sb=new StringBuilder();
         for(char ch:st){
