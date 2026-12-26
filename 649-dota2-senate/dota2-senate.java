@@ -14,8 +14,12 @@ class Solution {
         while(!rq.isEmpty() && !dq.isEmpty()){
             int r=rq.poll();
             int d=dq.poll();
-            if(r<d) rq.add(r+n);
-            else dq.add(d+n);
+            if(r<d){
+                rq.add(r+n);
+            }
+            else{
+                dq.add(d+n);
+            }
         }
         return rq.isEmpty() ? "Dire" : "Radiant";
     }
