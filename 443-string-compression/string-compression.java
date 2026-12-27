@@ -1,9 +1,8 @@
 class Solution {
     public int compress(char[] chars) {
-        int read=0;
-        int write=0;
         int n=chars.length;
         StringBuilder sb=new StringBuilder();
+        int read=0,write=0;
         while(read<n){
             char curr=chars[read];
             int count=0;
@@ -23,6 +22,6 @@ class Solution {
                 }
             }
         }
-        return sb.toString().length();
+        return sb.length();
     }
 }
