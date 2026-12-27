@@ -1,5 +1,5 @@
 class Solution {
-    public List<Integer> survivedRobotsHealths(int[] positions, int[] health, String directions) {
+    public List<Integer> survivedRobotsHealths(int[] positions, int[] healths, String directions) {
         int n=positions.length;
         Integer[] index=new Integer[n];
         for(int i=0;i<n;i++){
@@ -11,20 +11,20 @@ class Solution {
             int curr=index[i];
             if(directions.charAt(curr)=='R') st.push(curr);
             else{
-                while(!st.isEmpty() && health[curr]>0){
+                while(!st.isEmpty() && healths[curr]>0){
                     int prev=st.peek();
-                    if(health[curr]>health[prev]){
-                        health[curr]--;
-                        health[prev]=0;
+                    if(healths[prev]>healths[curr]){
+                        healths[prev]--;
+                        healths[curr]=0;
+                    }
+                    else if(healths[curr]>healths[prev]){
+                        healths[prev]=0;
+                        healths[curr]--;
                         st.pop();
                     }
-                    else if(health[curr]<health[prev]){
-                        health[curr]=0;
-                        health[prev]--;
-                    }
                     else{
-                        health[curr]=0;
-                        health[prev]=0;
+                        healths[prev]=0;
+                        healths[curr]=0;
                         st.pop();
                     }
                 }
@@ -32,8 +32,8 @@ class Solution {
         }
         List<Integer> list=new ArrayList<>();
         for(int i=0;i<n;i++){
-            if(health[i]>0){
-                list.add(health[i]);
+            if(healths[i]>0){
+                list.add(healths[i]);
             }
         }
         return list;
