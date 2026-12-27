@@ -2,12 +2,12 @@ class Solution {
     public String compressedString(String word) {
         int n=word.length();
         StringBuilder sb=new StringBuilder();
-        int i=0,j=0;
+        int count=0,i=0,j=0;
         while(i<n){
-            int count=0;
+            count=0;
             while(i<n && word.charAt(i)==word.charAt(j) && count<9){
-                count++;
                 i++;
+                count++;
             }
             sb.append(count).append(word.charAt(j));
             j=i;
