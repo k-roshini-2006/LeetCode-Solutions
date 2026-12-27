@@ -1,9 +1,9 @@
 class Solution {
     public int minKBitFlips(int[] nums, int k) {
         int n=nums.length;
-        int left=0;
+        int[] flip=new int[n];
         int count=0;
-        int[] flip =new int[n];
+        int left=0;
         int ans=0;
         for(int right=0;right<n;right++){
             if(right-left==k){
