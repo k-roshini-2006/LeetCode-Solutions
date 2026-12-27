@@ -23,8 +23,8 @@ class Solution {
     }
     public long[] calculatePower(int[] stations,int r){
         int n=stations.length;
-        long[] power=new long[n];
         long[] prefix=new long[n+1];
+        long[] power=new long[n];
         for(int i=0;i<n;i++){
             prefix[i+1]=prefix[i]+stations[i];
         }
@@ -38,7 +38,8 @@ class Solution {
     public boolean canBuild(long[] power,int r,int k,long target){
         int n=power.length;
         long[] diff=new long[n+1];
-        long used=0,extra=0;
+        long used=0;
+        long extra=0;
         for(int i=0;i<n;i++){
             extra+=diff[i];
             long curr=power[i]+extra;
