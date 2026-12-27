@@ -1,11 +1,11 @@
 class Solution {
     public int[] secondGreaterElement(int[] nums) {
-        int n=nums.length;
         Stack<Integer> st1=new Stack<>();
         Stack<Integer> st2=new Stack<>();
+        int n=nums.length;
         int[] ans=new int[n];
         Arrays.fill(ans,-1);
-        for(int i=0;i<nums.length;i++){
+        for(int i=0;i<n;i++){
             while(!st2.isEmpty() && nums[st2.peek()]<nums[i]){
                 int index=st2.pop();
                 ans[index]=nums[i];
