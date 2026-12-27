@@ -7,6 +7,7 @@ class Solution {
         for(int i=1;i<=n;i++){
             q[i]=q[i-1]+nums[i-1];
         }
+        
         for(int i=0,j=1;j<=n;j++){
             i=Math.max(i,pre[j]);
             dp[j]=dp[i]+1;
