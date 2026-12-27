@@ -1,5 +1,6 @@
 class Solution {
     public int minimumSwaps(int[] nums) {
+        int n=nums.length;
         int nonZero=0;
         for(int x:nums){
             if(x!=0){
