@@ -2,8 +2,8 @@ class Solution {
     public String decodeString(String s) {
         Stack<Integer> count=new Stack<>();
         Stack<StringBuilder> st=new Stack<>();
-        int num=0;
         StringBuilder curr=new StringBuilder();
+        int num=0;
         for(char ch:s.toCharArray()){
             if(Character.isDigit(ch)){
                 num=num*10+(ch-'0');
@@ -27,6 +27,5 @@ class Solution {
             }
         }
         return curr.toString();
-        
     }
 }
