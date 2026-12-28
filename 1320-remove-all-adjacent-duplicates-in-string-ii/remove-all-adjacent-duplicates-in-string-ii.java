@@ -13,10 +13,10 @@ class Solution {
             }
         }
         StringBuilder sb=new StringBuilder();
-        for(int[] ch:st){
-            sb.append((char)ch[0]);
-            for(int i=1;i<ch[1];i++){
-                sb.append((char)ch[0]);
+        for(int[] p:st){
+            sb.append((char)p[0]);
+            for(int i=1;i<p[1];i++){
+                sb.append((char)p[0]);
             }
         }
         return sb.toString();
