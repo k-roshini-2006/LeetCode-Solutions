@@ -4,7 +4,7 @@ class Solution {
         int n=heights.length;
         int max=0;
         for(int i=0;i<=n;i++){
-            int curr=(i==n) ? 0 : heights[i];
+            int curr=(i==n) ? 0 :heights[i];
             while(!st.isEmpty() && heights[st.peek()]>curr){
                 int width;
                 int h=heights[st.pop()];
@@ -13,7 +13,7 @@ class Solution {
                 int area=h*width;
                 max=Math.max(max,area);
             }
-            if(i<n) st.push(i);
+            st.push(i);
         }
         return max;
     }
