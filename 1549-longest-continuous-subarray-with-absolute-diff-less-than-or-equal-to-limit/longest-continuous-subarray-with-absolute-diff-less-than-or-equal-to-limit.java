@@ -1,12 +1,12 @@
 class Solution {
     public int longestSubarray(int[] nums, int limit) {
+        int n=nums.length;
         Deque<Integer> min=new ArrayDeque<>();
         Deque<Integer> max=new ArrayDeque<>();
         int left=0;
-        int n=nums.length;
         int maxLen=0;
         for(int right=0;right<n;right++){
-            while(!max.isEmpty() && nums[max.peekLast()]<nums[right]){
+            while(!max.isEmpty() && nums[max.peekLast()] <nums[right]){
                 max.pollLast();
             }
             max.addLast(right);
