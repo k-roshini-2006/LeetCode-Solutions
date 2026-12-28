@@ -1,7 +1,7 @@
 class Solution {
     public int findMaxValueOfEquation(int[][] points, int k) {
-        int n=points.length;
         Deque<Integer> dq=new ArrayDeque<>();
+        int n=points.length;
         int max=Integer.MIN_VALUE;
         for(int i=0;i<n;i++){
             while(!dq.isEmpty() && points[i][0]-points[dq.peekFirst()][0]>k){
