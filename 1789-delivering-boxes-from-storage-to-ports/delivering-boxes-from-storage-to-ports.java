@@ -1,8 +1,9 @@
 class Solution {
     public int boxDelivering(int[][] boxes, int portsCount, int maxBoxes, int maxWeight) {
+        int n=boxes.length;
         long[] weight=calcWeight(boxes);
-        int[] changes=calcChange(boxes);
-        int ans=calcDP(boxes,portsCount,maxBoxes,maxWeight,weight,changes);
+        int[] changes=calcChanges(boxes);
+        int ans=calcDP(boxes,maxBoxes,maxWeight,weight,changes);
         return ans;
     }
     public long[] calcWeight(int[][] boxes){
@@ -13,7 +14,7 @@ class Solution {
         }
         return weight;
     }
-    public int[] calcChange(int[][] boxes){
+    public int[] calcChanges(int[][] boxes){
         int n=boxes.length;
         int[] changes=new int[n];
         for(int i=1;i<n;i++){
@@ -24,12 +25,12 @@ class Solution {
         }
         return changes;
     }
-    public int calcDP(int[][] boxes,int portsCount,int maxBoxes,int maxWeight,long[] weight,int[] changes){
+    public int calcDP(int[][] boxes,int maxBoxes,int maxWeight,long[] weight,int[] changes){
         int n=boxes.length;
-        Deque<Integer> dq=new ArrayDeque<>();
-        dq.add(0);
         int[] dp=new int[n+1];
         dp[0]=0;
+        Deque<Integer> dq=new ArrayDeque<>();
+        dq.add(0);
         for(int i=1;i<=n;i++){
             while(!dq.isEmpty() && i-dq.peekFirst()>maxBoxes || weight[i]-weight[dq.peekFirst()]>maxWeight){
                 dq.pollFirst();
@@ -37,11 +38,11 @@ class Solution {
             int front=dq.peekFirst();
             dp[i]=dp[front]+changes[i-1]-changes[front]+2;
             if(i<n){
-                while(!dq.isEmpty() && dp[dq.peekLast()]-changes[dq.peekLast()]>= dp[i]-changes[i]){
-                   dq.pollLast();
+                while(!dq.isEmpty() && dp[dq.peekLast()]-changes[dq.peekLast()] >=dp[i]-changes[i]){
+                    dq.pollLast();
                 }
+                dq.addLast(i);
             }
-            dq.addLast(i);
         }
         return dp[n];
     }
