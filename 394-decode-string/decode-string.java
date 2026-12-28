@@ -11,8 +11,8 @@ class Solution {
             else if(ch=='['){
                 count.push(num);
                 st.push(curr);
-                curr=new StringBuilder();
                 num=0;
+                curr=new StringBuilder();
             }
             else if(ch==']'){
                 int c=count.pop();
