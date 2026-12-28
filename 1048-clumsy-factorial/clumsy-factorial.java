@@ -3,15 +3,13 @@ class Solution {
         Stack<Integer> st=new Stack<>();
         st.push(n);
         n--;
-        int op=0,a=0;
+        int op=0;
         while(n>0){
             if(op==0){
-                a=st.pop();
-                st.push(a*n);
+                st.push(st.pop() * n);
             }
             else if(op==1){
-                a=st.pop();
-                st.push(a/n);
+                st.push(st.pop() / n);
             }
             else if(op==2){
                 st.push(n);
