@@ -18,24 +18,25 @@ class Solution {
                         healths[curr]=0;
                     }
                     else if(healths[curr]>healths[prev]){
-                        healths[prev]=0;
                         healths[curr]--;
+                        healths[prev]=0;
                         st.pop();
                     }
                     else{
-                        healths[prev]=0;
                         healths[curr]=0;
+                        healths[prev]=0;
                         st.pop();
                     }
                 }
             }
         }
-        List<Integer> list=new ArrayList<>();
+        ArrayList<Integer> list=new ArrayList<>();
         for(int i=0;i<n;i++){
             if(healths[i]>0){
                 list.add(healths[i]);
             }
         }
         return list;
+        
     }
 }
