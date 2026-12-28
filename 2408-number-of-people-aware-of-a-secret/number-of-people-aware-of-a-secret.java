@@ -5,8 +5,8 @@ class Solution {
         q.add(new int[]{1,1});
         int sharing=0;
         for(int day=2;day<=n;day++){
-            while(!q.isEmpty() && q.peek()[0]+forget==day){
-                sharing=(sharing-q.poll()[1]+MOD) % MOD;
+            if(!q.isEmpty() && q.peek()[0]+forget==day){
+                sharing=(sharing-q.poll()[1] + MOD) % MOD;
             }
             for(int[] p:q){
                 if(p[0]+delay==day){
@@ -19,7 +19,7 @@ class Solution {
         }
         int ans=0;
         for(int[] p:q){
-            ans=(ans + p[1]) % MOD;
+            ans=(ans+p[1]) % MOD;
         }
         return ans;
     }
