@@ -5,7 +5,9 @@ class Solution {
             if(!st.isEmpty() && (Math.abs(st.peek()-ch)==1 || Math.abs(st.peek()-ch)==25)){
                 st.pop();
             }
-            else st.push(ch);
+            else{
+                st.push(ch);
+            }
         }
         StringBuilder sb=new StringBuilder();
         for(char ch:st){
