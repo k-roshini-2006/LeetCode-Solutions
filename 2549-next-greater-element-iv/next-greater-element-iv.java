@@ -6,11 +6,11 @@ class Solution {
         int[] ans=new int[n];
         Arrays.fill(ans,-1);
         for(int i=0;i<n;i++){
+            Stack<Integer> temp=new Stack<>();
             while(!st2.isEmpty() && nums[st2.peek()]<nums[i]){
                 int index=st2.pop();
                 ans[index]=nums[i];
             }
-            Stack<Integer> temp=new Stack<>();
             while(!st1.isEmpty() && nums[st1.peek()]<nums[i]){
                 temp.push(st1.pop());
             }
