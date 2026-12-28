@@ -5,7 +5,8 @@ class Solution {
             if(a[0]==b[0]) return Integer.compare(a[1],b[1]);
             return Integer.compare(b[0],a[0]);
         });
-        int maxDefense=0,count=0;
+        int maxDefense=0;
+        int count=0;
         for(int i=0;i<n;i++){
             if(properties[i][1]<maxDefense){
                 count++;
