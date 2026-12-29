@@ -3,7 +3,7 @@ class Solution {
         int n=nums.length;
         Deque<Integer> dq=new ArrayDeque<>();
         int[] ans=new int[n-k+1];
-        for(int i=0;i<nums.length;i++){
+        for(int i=0;i<n;i++){
             while(!dq.isEmpty() && dq.peekFirst()<=i-k){
                 dq.pollFirst();
             }
