@@ -4,7 +4,8 @@ class Solution {
         for(int x:students){
             q.add(x);
         }
-        int i=0,count=0;
+        int i=0;
+        int count=0;
         while(!q.isEmpty() && count<q.size()){
             if(q.peek()==sandwiches[i]){
                 q.poll();
@@ -18,4 +19,4 @@ class Solution {
         }
         return q.size();
     }
-} 
+}
