@@ -1,7 +1,8 @@
 class Solution {
     public int timeRequiredToBuy(int[] tickets, int k) {
+        int n=tickets.length;
         Queue<Integer> q=new LinkedList<>();
-        for(int i=0;i<tickets.length;i++){
+        for(int i=0;i<n;i++){
             q.add(i);
         }
         int time=0;
@@ -9,12 +10,8 @@ class Solution {
             int person=q.poll();
             tickets[person]--;
             time++;
-            if(tickets[person]>0){
-                q.add(person);
-            }
-            if(person==k && tickets[person]==0){
-                break;
-            }
+            if(tickets[person]>0) q.add(person);
+            if(person==k && tickets[person]==0) break;
         }
         return time;
     }
