@@ -3,7 +3,7 @@ class Solution {
         String[] str=path.split("/");
         Stack<String> st=new Stack<>();
         for(String s:str){
-            if(s.equals("")||s.equals(".")) continue;
+            if(s.equals(".")||s.equals("")) continue;
             else if(s.equals("..")){
                 if(!st.isEmpty()) st.pop();
             }
@@ -14,6 +14,6 @@ class Solution {
             sb.append("/");
             sb.append(s);
         }
-        return sb.length()==0 ? "/" :sb.toString();
+        return sb.length()==0 ? "/" : sb.toString();
     }
 }
