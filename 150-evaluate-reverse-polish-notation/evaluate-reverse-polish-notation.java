@@ -23,7 +23,9 @@ class Solution {
                 a=st.pop();
                 st.push(a/b);
             }
-            else st.push(Integer.parseInt(s));
+            else{
+                st.push(Integer.parseInt(s));
+            }
         }
         return st.peek();
     }
