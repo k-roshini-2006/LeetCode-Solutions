@@ -5,11 +5,11 @@ class Solution {
         int[] ans=new int[n];
         for(int i=n-1;i>=0;i--){
             int curr=i;
-            while(!st.isEmpty() && temp[curr]>=temp[st.peek()]) {
+            while(!st.isEmpty() && temp[curr]>=temp[st.peek()]){
                 st.pop();
             }
             if(!st.isEmpty()){
-                ans[i]=st.peek()-curr;
+                ans[i]=st.peek()-i;
             }
             st.push(i);
         }
