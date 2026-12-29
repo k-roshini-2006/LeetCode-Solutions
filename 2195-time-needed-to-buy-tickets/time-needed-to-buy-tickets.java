@@ -13,7 +13,7 @@ class Solution {
                 q.add(person);
             }
             if(person==k && tickets[person]==0){
-                return time;
+                break;
             }
         }
         return time;
