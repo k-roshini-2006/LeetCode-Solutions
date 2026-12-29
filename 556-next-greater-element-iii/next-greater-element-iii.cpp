@@ -6,6 +6,6 @@ public:
             return -1;
         }
         long long ans=stoll(s);
-        return ans>INT_MAX ? -1 : (int)ans;
+        return ans>INT_MAX ? -1 : ans;
     }
 };
